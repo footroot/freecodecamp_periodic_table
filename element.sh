@@ -21,6 +21,11 @@ SQL
   exit 1
 fi
 
+if [[ -z "$result" ]]; then
+  printf 'I could not find that element in the database.\n'
+  exit 0
+fi
+
 IFS='|' read -r atomic_number name symbol type atomic_mass melting_point boiling_point <<< "$result"
 printf "The element with atomic number %s is %s (%s). It's a %s, with a mass of %s amu. %s has a melting point of %s celsius and a boiling point of %s celsius.\n" \
   "$atomic_number" "$name" "$symbol" "$type" "$atomic_mass" "$name" "$melting_point" "$boiling_point"
