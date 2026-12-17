@@ -16,10 +16,7 @@ if ! result=$("${PSQL[@]}" --set="element=$1" <<'SQL'
      OR e.symbol = :'element'
      OR e.name = :'element'
 SQL
-); then
-  printf 'Could not query the periodic table database.\n' >&2
-  exit 1
-fi
+); 
 
 if [[ -z "$result" ]]; then
   printf 'I could not find that element in the database.\n'
